@@ -1,9 +1,15 @@
 {
   "name": "Ubuntu",
-  "description": "Compile C and C++ projects on Ubuntu with GCC, CMake, Git and tmux.",
+  "description": "Compile C and C++ projects on Ubuntu 24.04 or 22.04 with GCC, CMake, Git and tmux.",
   "icon": "ubuntu",
   "kind": "cpu",
   "versions": [
+    {
+      "tag": "24.04-py312-r2"
+    },
+    {
+      "tag": "22.04-py310-r1"
+    },
     {
       "tag": "24.04-py312-r1"
     }

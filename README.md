@@ -4,21 +4,20 @@
 
 <h1 align="center">NoctNode Ubuntu</h1>
 
-<p align="center">Build native Linux projects, work with Git and keep long CPU jobs running in tmux.</p>
+<p align="center">Compile C and C++ projects on Ubuntu 24.04 or 22.04 with GCC, CMake, Git, and tmux on a CPU instance.</p>
 
-| Environment | Details |
-| --- | --- |
-| Version | `24.04-py312-r1` |
-| Platform | Ubuntu 24.04 · x86-64 · CPU |
-| Compiler | GCC · G++ · Make · CMake · pkg-config |
-| Tools | Git · SSH · curl · rsync · tmux · nano |
-| Python | Python 3.12 · pip · venv |
+| Version | Base OS | Python | Toolchain |
+| --- | --- | --- | --- |
+| `24.04-py312-r2` | Ubuntu 24.04 · x86-64 · CPU | Python 3.12 · pip · venv | GCC/G++, Make, CMake, pkg-config (recommended) |
+| `22.04-py310-r1` | Ubuntu 22.04 · x86-64 · CPU | Python 3.10 · pip · venv | GCC/G++, Make, CMake, pkg-config |
 
-Choose a **CPU** plan. Under **Preinstalled environment**, select **Ubuntu** and check the version above. Open the web terminal or connect over SSH when the instance is running.
+Both versions include Git, SSH client, `curl`, `wget`, `rsync`, Vim, nano, `tmux`, `less`, `jq`, `htop`, `file`, `unzip`, `procps`, `iproute2`, and DNS utilities (`dig`). No GPU driver or CUDA Toolkit is installed.
 
-## Build a C++ program
+Choose a **CPU** plan. Under **Preinstalled environment**, select **Ubuntu** and pick the version you need from the table above. Once the instance is running, open the web terminal or connect over SSH.
 
-Run this example in a fresh directory on the data disk. It builds and runs without downloading dependencies.
+## Compile a C++ program
+
+The example below creates a directory on the data disk and builds offline.
 
 ```bash
 work=$(mktemp -d /home/work/cpp.XXXXXX)
@@ -35,16 +34,18 @@ g++ -std=c++20 -O2 main.cpp -o hello
 pwd
 ```
 
-Expect `Hello from Ubuntu!` and the project directory. To edit the program use `nano main.cpp`, then repeat the compile and run commands.
+Expect `Hello from Ubuntu!` followed by the project directory path. Edit `main.cpp` with `nano` or `vim` and rebuild as needed.
 
-## Keep a task running after disconnecting
+## Keep tasks running after disconnecting
 
-Run `tmux new -s work` and start your command inside the new session. Press **Ctrl+B**, release both keys, then press **D** to detach. After reconnecting, run `tmux attach -t work`.
+Start a session with `tmux new -s work`, launch your task, then press **Ctrl+B** followed by **D** to detach. After reconnecting, run `tmux attach -t work`.
 
 ## Troubleshooting
 
-**Using a CMake project?** From the directory containing `CMakeLists.txt`, run `cmake -S . -B build` and then `cmake --build build`.
+**Using CMake for your own project?** Run `cmake -S . -B build` and `cmake --build build` in the directory containing `CMakeLists.txt`.
 
-**Looking for CUDA?** This environment runs on CPU. For GPU development, select a GPU plan and the CUDA template. This is a container environment, so software that expects a booted system with systemd may require a different start command.
+**Installing Python packages?** Create a virtual environment in your project directory (`python -m venv .venv && source .venv/bin/activate`), then use `python -m pip install`.
 
-> Keep your files in `/home/work` and back them up outside the instance before destroying it. Closing a terminal does not stop billing for a running instance.
+**Need CUDA or `systemd`?** This is a CPU container image. Choose a GPU plan and the CUDA template for GPU compilation. Software that expects `systemd` should be started in the foreground (or inside `tmux`).
+
+> Save your work in `/home/work` and back it up outside the instance before destroying it. Closing the terminal leaves the instance running and billable.
