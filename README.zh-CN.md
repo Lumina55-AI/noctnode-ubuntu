@@ -8,8 +8,8 @@
 
 | 镜像版本 | 基础系统 | 脚本环境 | 编译工具 |
 | --- | --- | --- | --- |
-| `24.04-py312-r2` | Ubuntu 24.04 · x86-64 · CPU | Python 3.12 · pip · venv | GCC/G++ · Make · CMake · pkg-config（推荐） |
-| `22.04-py310-r1` | Ubuntu 22.04 · x86-64 · CPU | Python 3.10 · pip · venv | GCC/G++ · Make · CMake · pkg-config |
+| `24.04-py312-r3` | Ubuntu 24.04 · x86-64 · CPU | Python 3.12 · pip · venv | GCC/G++ · Make · CMake · pkg-config（推荐） |
+| `22.04-py310-r2` | Ubuntu 22.04 · x86-64 · CPU | Python 3.10 · pip · venv | GCC/G++ · Make · CMake · pkg-config |
 
 两个版本均预装 Git、SSH 客户端、`curl`、`wget`、`rsync`、Vim、nano、`tmux`、`less`、`jq`、`htop`、`file`、`unzip`、`procps`、`iproute2` 和 DNS 工具（`dig`）。不含 GPU 驱动或 CUDA 工具链。
 

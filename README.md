@@ -8,8 +8,8 @@
 
 | Version | Base OS | Python | Toolchain |
 | --- | --- | --- | --- |
-| `24.04-py312-r2` | Ubuntu 24.04 · x86-64 · CPU | Python 3.12 · pip · venv | GCC/G++, Make, CMake, pkg-config (recommended) |
-| `22.04-py310-r1` | Ubuntu 22.04 · x86-64 · CPU | Python 3.10 · pip · venv | GCC/G++, Make, CMake, pkg-config |
+| `24.04-py312-r3` | Ubuntu 24.04 · x86-64 · CPU | Python 3.12 · pip · venv | GCC/G++, Make, CMake, pkg-config (recommended) |
+| `22.04-py310-r2` | Ubuntu 22.04 · x86-64 · CPU | Python 3.10 · pip · venv | GCC/G++, Make, CMake, pkg-config |
 
 Both versions include Git, SSH client, `curl`, `wget`, `rsync`, Vim, nano, `tmux`, `less`, `jq`, `htop`, `file`, `unzip`, `procps`, `iproute2`, and DNS utilities (`dig`). No GPU driver or CUDA Toolkit is installed.
 

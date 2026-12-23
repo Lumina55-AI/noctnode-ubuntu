@@ -1,11 +1,11 @@
 [
   {
-    "tag": "24.04-py312-r2",
+    "tag": "24.04-py312-r3",
     "dockerfile": "Dockerfile",
     "context": "."
   },
   {
-    "tag": "22.04-py310-r1",
+    "tag": "22.04-py310-r2",
     "dockerfile": "variants/22.04/Dockerfile",
     "context": "."
   }
